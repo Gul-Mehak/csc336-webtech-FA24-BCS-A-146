@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Zariya | Checkout</title>
+
+    <link rel="icon" href="data:,">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar navbar-light bg-white">
+            <div class="container">
+
+                <a class="navbar-brand" href="index.html">
+                    ZARIYA
+                </a>
+
+                <a class="nav-link" href="index.html">
+                    Home
+                </a>
+
+                <a href="cart.html" class="cart-icon text-decoration-none">
+                    🛒 Cart (<span id="cart-count">0</span>)
+                </a>
+                <span id="auth-links"></span>
+
+            </div>
+        </nav>
+    </header>
+
+    <!-- Checkout Section -->
+    <section class="container my-5">
+
+        <h2 class="text-center mb-4">Checkout</h2>
+
+        <div class="row justify-content-center">
+
+            <div class="col-md-7">
+
+                <div class="card p-4 shadow-sm">
+
+                    <form id="checkout-form" novalidate>
+
+                        <!-- Name -->
+                        <div class="mb-3">
+                            <label for="name" class="form-label">
+                                Full Name
+                            </label>
+
+                            <input type="text"
+                                   id="name"
+                                   class="form-control"
+                                   placeholder="Enter your full name">
+
+                            <small id="name-error" class="text-danger"></small>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label for="email" class="form-label">
+                                Email Address
+                            </label>
+
+                            <input type="email"
+                                   id="email"
+                                   class="form-control"
+                                   placeholder="example@gmail.com">
+
+                            <small id="email-error" class="text-danger"></small>
+                        </div>
+
+                        <!-- Phone -->
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">
+                                Phone Number
+                            </label>
+
+                            <input type="tel"
+                                   id="phone"
+                                   class="form-control"
+                                   placeholder="03001234567">
+
+                            <small id="phone-error" class="text-danger"></small>
+                        </div>
+
+                        <!-- Address -->
+                        <div class="mb-3">
+                            <label for="address" class="form-label">
+                                Delivery Address
+                            </label>
+
+                            <textarea id="address"
+                                      class="form-control"
+                                      rows="3"
+                                      placeholder="Enter your complete address"></textarea>
+
+                            <small id="address-error" class="text-danger"></small>
+                        </div>
+
+                        <h5 class="mb-3">
+                            Order Total: Rs. <span id="checkout-total">0</span>
+                        </h5>
+
+                        <button type="submit" class="btn btn-dark w-100">
+                            Place Order
+                        </button>
+
+                        <p id="order-message" class="mt-3 text-center"></p>
+
+                    </form>
+
+                </div>
+
+                <a href="cart.html" class="btn btn-outline-dark mt-3">
+                    Back to Cart
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
