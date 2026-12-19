@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Product Search</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>ZARIYA</h1>
+
+    <div class="container">
+
+        <h2>Search Products</h2>
+
+        <input type="text" id="search"
+               placeholder="Search products...">
+
+        <ul id="products">
+            <li>Cotton Shirt</li>
+            <li>Lawn Suit</li>
+            <li>Khaddar Suit</li>
+            <li>Silk Dupatta</li>
+            <li>Chiffon Dress</li>
+            <li>Black Kurti</li>
+            <li>White Kurti</li>
+            <li>Printed Shirt</li>
+            <li>Embroidered Suit</li>
+            <li>Linen Trousers</li>
+        </ul>
+
+    </div>
+
+    <script>
+        let search = document.getElementById("search");
+        let products = document.querySelectorAll("#products li");
+
+        search.addEventListener("input", function() {
+
+            let value = search.value.toLowerCase();
+
+            products.forEach(function(product) {
+
+                let name = product.textContent.toLowerCase();
+
+                if (name.includes(value)) {
+                    product.style.display = "block";
+                } else {
+                    product.style.display = "none";
+                }
+
+            });
+        });
+    </script>
+
+</body>
+</html>

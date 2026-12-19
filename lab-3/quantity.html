@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantity Stepper</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>ZARIYA</h1>
+
+    <div class="container">
+
+        <h2>Select Quantity</h2>
+
+        <button id="minus">-</button>
+        <span id="quantity">1</span>
+        <button id="plus">+</button>
+
+    </div>
+
+    <script>
+        let quantity = 1;
+
+        let display = document.getElementById("quantity");
+
+        document.getElementById("plus").addEventListener("click", function() {
+            quantity++;
+            display.textContent = quantity;
+        });
+
+        document.getElementById("minus").addEventListener("click", function() {
+            if (quantity > 1) {
+                quantity--;
+                display.textContent = quantity;
+            }
+        });
+    </script>
+
+</body>
+</html>
