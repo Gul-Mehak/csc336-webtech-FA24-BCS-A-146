@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZARIYA - Products API</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>ZARIYA</h1>
+
+    <h2>Our Products</h2>
+
+    <div id="products"></div>
+
+    <script>
+
+        fetch("http://localhost:3000/api/products")
+            .then(function(response) {
+                return response.json();
+            })
+            .then(function(products) {
+
+                let container = document.getElementById("products");
+
+                products.forEach(function(product) {
+
+                    container.innerHTML += `
+                        <div class="product-card">
+                            <h3>${product.name}</h3>
+                            <p>Rs. ${product.price}</p>
+                        </div>
+                    `;
+
+                });
+            })
+            .catch(function(error) {
+                document.getElementById("products").textContent =
+                    "Unable to load products";
+            });
+
+    </script>
+
+</body>
+</html>
