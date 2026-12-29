@@ -8,23 +8,42 @@ const app = express();
 
 const productRoutes = require('./routes/products');
 
-// Set view engine
+// View engine
 app.set('view engine', 'ejs');
 
 app.set('views', path.join(__dirname, 'views'));
 
-// Serve static files
+// Static files
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Read form data
+// Form data
 app.use(express.urlencoded({ extended: true }));
 
-// Routes
+// Product routes
 app.use('/', productRoutes);
 
+// Handle unknown URLs
+app.use((req, res) => {
+    res.status(404).render('404', {
+        message: 'Page not found'
+    });
+});
+
+// Error handling middleware
+app.use((err, req, res, next) => {
+    console.error(err);
+
+    if (res.headersSent) {
+        return next(err);
+    }
+
+    res.status(500).render('500');
+});
+
+// Server port
 const PORT = process.env.PORT || 3000;
 
-// Connect to MongoDB
+// MongoDB connection
 mongoose.connect(process.env.MONGO_URI)
     .then(() => {
         console.log('Connected to MongoDB');

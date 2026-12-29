@@ -1,71 +1,80 @@
-<%- include('partials/header', { title: "Printed Lawn Suit" }) %>
-	<!-- Product Details -->
-	<section class="container my-5">
+<%- include('partials/header', {
+    title: product.name
+}) %>
 
-		<div class="row align-items-center g-5">
+<!-- Product Details -->
+<section class="container my-5">
 
-			<!-- Product Image -->
-			<div class="col-12 col-md-6">
+    <div class="row align-items-center g-5">
 
-				<img src="/images/product1.webp"
-				     class="img-fluid w-100 product-detail-img"
-				     alt="Printed Lawn Suit">
+        <!-- Product Image -->
+        <div class="col-12 col-md-6">
 
-			</div>
+            <img
+                src="<%= product.image %>"
+                class="img-fluid w-100 product-detail-img"
+                alt="<%= product.name %>"
+            >
 
-			<!-- Product Information -->
-			<div class="col-12 col-md-6">
+        </div>
 
-				<h1 class="product-name">Printed Lawn Suit</h1>
+        <!-- Product Information -->
+        <div class="col-12 col-md-6">
 
-				<h3 class="product-price">Rs. 4,500</h3>
+            <h1 class="product-name">
+                <%= product.name %>
+            </h1>
 
-				<p class="product-description">
-					Discover elegance and comfort with this beautiful
-					printed lawn suit. Designed with soft and breathable
-					fabric, this outfit is perfect for casual wear,
-					daily styling, and summer occasions.
-				</p>
+            <h3 class="product-price">
+                Rs. <%= product.price.toFixed(2) %>
+            </h3>
 
-				<p><strong>Fabric:</strong> Lawn</p>
+            <p class="product-description">
+                <%= product.description %>
+            </p>
 
-				<p><strong>Category:</strong> Women's Clothing</p>
+            <p>
+                <strong>Category:</strong>
+                <%= product.category %>
+            </p>
 
-				<p><strong>Availability:</strong> In Stock</p>
+            <p>
+                <strong>Availability:</strong>
 
-				<!-- Quantity Selector -->
-				<div class="my-4">
+                <% if (product.stock > 0) { %>
 
-					<label for="quantity" class="form-label">
-						<strong>Quantity:</strong>
-					</label>
+                    <span class="text-success">
+                        In stock
+                    </span>
 
-					<input type="number"
-					       id="quantity"
-					       class="form-control quantity-input"
-					       value="1"
-					       min="1">
+                <% } else { %>
 
-				</div>
+                    <span class="text-danger">
+                        Out of stock
+                    </span>
 
-				<!-- Add to Cart Button -->
-				<button type="button" class="btn btn-dark btn-lg">
-					Add to Cart
-				</button>
+                <% } %>
 
-				<!-- Back to Shopping -->
-				<div class="mt-4">
+            </p>
 
-					<a href="/" class="back-link">
-						← Continue Shopping
-					</a>
+            <p>
+                <strong>Available Quantity:</strong>
+                <%= product.stock %>
+            </p>
 
-				</div>
+            <!-- Back to Shopping -->
+            <div class="mt-4">
 
-			</div>
+                <a href="/#products" class="back-link">
+                    ← Continue Shopping
+                </a>
 
-		</div>
+            </div>
 
-	</section>
+        </div>
+
+    </div>
+
+</section>
 
 <%- include('partials/footer') %>

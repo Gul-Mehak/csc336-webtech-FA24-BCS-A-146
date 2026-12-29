@@ -1,115 +1,82 @@
-<%- include('partials/header', { title: "Women's Clothing" }) %>
+<%- include('partials/header', {
+    title: "Women's Clothing"
+}) %>
+
 <!-- Banner -->
-	<section class="banner text-center">
-		<h1>New Arrivals</h1>
-		<p>Discover the Latest Collection</p>
-		<a href="#products" class="btn btn-dark">Shop Now</a>
-	</section>
+<section class="banner text-center">
 
-	<!-- Products -->
-	<section class="container my-5" id="products">
+    <h1>New Arrivals</h1>
 
-		<h2 class="text-center mb-4">Our Collection</h2>
+    <p>Discover the Latest Collection</p>
 
-		<div class="row g-4">
+    <a href="#products" class="btn btn-dark">
+        Shop Now
+    </a>
 
-			<!-- Product 1 -->
-			<div class="col-12 col-md-6 col-lg-3">
-				<div class="card h-100">
-					<a href="/products/1">
-						<img src="/images/product1.webp" class="card-img-top" alt="Printed Lawn Suit">
-					</a>
-					<div class="card-body text-center">
-						<h5 class="card-title">Printed Lawn Suit</h5>
-						<p class="card-text">Rs. 4,500</p>
-						<a href="/products/1" class="btn btn-dark">Add to Cart</a>
-					</div>
-				</div>
-			</div>
+</section>
 
-			<!-- Product 2 -->
-			<div class="col-12 col-md-6 col-lg-3">
-				<div class="card h-100">
-					<img src="/images/product2.webp" class="card-img-top" alt="Embroidered Kurta">
-					<div class="card-body text-center">
-						<h5 class="card-title">Embroidered Kurta</h5>
-						<p class="card-text">Rs. 5,200</p>
-						<button class="btn btn-dark">Add to Cart</button>
-					</div>
-				</div>
-			</div>
+<!-- Products -->
+<section class="container my-5" id="products">
 
-			<!-- Product 3 -->
-			<div class="col-12 col-md-6 col-lg-3">
-				<div class="card h-100">
-					<img src="/images/product3.jfif" class="card-img-top" alt="Cotton Shirt">
-					<div class="card-body text-center">
-						<h5 class="card-title">Cotton Shirt</h5>
-						<p class="card-text">Rs. 3,200</p>
-						<button class="btn btn-dark">Add to Cart</button>
-					</div>
-				</div>
-			</div>
+    <h2 class="text-center mb-4">
+        Our Collection
+    </h2>
 
-			<!-- Product 4 -->
-			<div class="col-12 col-md-6 col-lg-3">
-				<div class="card h-100">
-					<img src="/images/product4.jfif" class="card-img-top" alt="Printed 2-Piece Suit">
-					<div class="card-body text-center">
-						<h5 class="card-title">Printed 2-Piece Suit</h5>
-						<p class="card-text">Rs. 6,000</p>
-						<button class="btn btn-dark">Add to Cart</button>
-					</div>
-				</div>
-			</div>
+    <% if (products.length === 0) { %>
 
-			<!-- Product 5 -->
-			<div class="col-12 col-md-6 col-lg-3">
-				<div class="card h-100">
-					<img src="/images/product5.jfif" class="card-img-top" alt="Lawn 3-Piece Suit">
-					<div class="card-body text-center">
-						<h5 class="card-title">Lawn 3-Piece Suit</h5>
-						<p class="card-text">Rs. 7,500</p>
-						<button class="btn btn-dark">Add to Cart</button>
-					</div>
-				</div>
-			</div>
+        <div class="text-center my-5">
+            <h4>No products available</h4>
+        </div>
 
-			<!-- Product 6 -->
-			<div class="col-12 col-md-6 col-lg-3">
-				<div class="card h-100">
-					<img src="/images/product6.webp" class="card-img-top" alt="Casual Kurti">
-					<div class="card-body text-center">
-						<h5 class="card-title">Casual Kurti</h5>
-						<p class="card-text">Rs. 2,800</p>
-						<button class="btn btn-dark">Add to Cart</button>
-					</div>
-				</div>
-			</div>
+    <% } else { %>
 
-			<!-- Product 7 -->
-			<div class="col-12 col-md-6 col-lg-3">
-				<div class="card h-100">
-					<img src="/images/product7.jfif" class="card-img-top" alt="Embroidered 3-Piece">
-					<div class="card-body text-center">
-						<h5 class="card-title">Embroidered 3-Piece</h5>
-						<p class="card-text">Rs. 8,500</p>
-						<button class="btn btn-dark">Add to Cart</button>
-					</div>
-				</div>
-			</div>
+        <div class="row g-4">
 
-			<!-- Product 8 -->
-			<div class="col-12 col-md-6 col-lg-3">
-				<div class="card h-100">
-					<img src="/images/product8.jfif" class="card-img-top" alt="Formal Pret Suit">
-					<div class="card-body text-center">
-						<h5 class="card-title">Formal Pret Suit</h5>
-						<p class="card-text">Rs. 9,200</p>
-						<button class="btn btn-dark">Add to Cart</button>
-					</div>
-				</div>
-			</div>
+            <% products.forEach(product => { %>
 
-		</div>
-	</section><%- include('partials/footer') %>
+                <div class="col-12 col-md-6 col-lg-3">
+
+                    <div class="card h-100">
+
+                        <a href="/products/<%= product._id %>">
+
+                            <img
+                                src="<%= product.image %>"
+                                class="card-img-top"
+                                alt="<%= product.name %>"
+                            >
+
+                        </a>
+
+                        <div class="card-body text-center">
+
+                            <h5 class="card-title">
+                                <%= product.name %>
+                            </h5>
+
+                            <p class="card-text">
+                                Rs. <%= product.price.toFixed(2) %>
+                            </p>
+
+                            <a
+                                href="/products/<%= product._id %>"
+                                class="btn btn-dark"
+                            >
+                                View Details
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    <% } %>
+
+</section>
+
+<%- include('partials/footer') %>
