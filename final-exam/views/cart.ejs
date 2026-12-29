@@ -10,8 +10,7 @@
 
     <% if (cartItems.length === 0) { %>
 
-        <!-- Empty Cart -->
-
+        <!-- Empty cart -->
         <div class="text-center py-5">
 
             <h3>Your cart is empty</h3>
@@ -31,7 +30,6 @@
         <div class="row g-4">
 
             <!-- Cart Items -->
-
             <div class="col-lg-8">
 
                 <div class="table-responsive">
@@ -41,17 +39,12 @@
                         <thead>
 
                             <tr>
-
                                 <th>Product</th>
-
                                 <th>Name</th>
-
                                 <th>Price</th>
-
                                 <th>Quantity</th>
-
                                 <th>Total</th>
-
+                                <th>Action</th>
                             </tr>
 
                         </thead>
@@ -89,15 +82,56 @@
 
                                     </td>
 
+                                    <!-- Update Quantity -->
                                     <td>
 
-                                        <%= item.qty %>
+                                        <form
+                                            action="/cart/update/<%= item.productId %>"
+                                            method="POST"
+                                        >
+
+                                            <input
+                                                type="number"
+                                                name="qty"
+                                                value="<%= item.qty %>"
+                                                class="form-control form-control-sm mb-2"
+                                                style="width: 75px;"
+                                                required
+                                            >
+
+                                            <button
+                                                type="submit"
+                                                class="btn btn-dark btn-sm"
+                                            >
+                                                Update
+                                            </button>
+
+                                        </form>
 
                                     </td>
 
                                     <td>
 
                                         Rs. <%= item.lineTotal.toFixed(2) %>
+
+                                    </td>
+
+                                    <!-- Remove Product -->
+                                    <td>
+
+                                        <form
+                                            action="/cart/remove/<%= item.productId %>"
+                                            method="POST"
+                                        >
+
+                                            <button
+                                                type="submit"
+                                                class="btn btn-outline-danger btn-sm"
+                                            >
+                                                Remove
+                                            </button>
+
+                                        </form>
 
                                     </td>
 
@@ -111,11 +145,27 @@
 
                 </div>
 
-                <a href="/#products" class="back-link">
+                <!-- Continue Shopping and Clear Cart -->
 
-                    ← Continue Shopping
+                <div class="d-flex justify-content-between
+                            align-items-center mt-4">
 
-                </a>
+                    <a href="/#products" class="back-link">
+                        ← Continue Shopping
+                    </a>
+
+                    <form action="/cart/clear" method="POST">
+
+                        <button
+                            type="submit"
+                            class="btn btn-outline-dark"
+                        >
+                            Clear cart
+                        </button>
+
+                    </form>
+
+                </div>
 
             </div>
 
