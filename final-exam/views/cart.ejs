@@ -1,0 +1,203 @@
+<%- include('partials/header', {
+    title: "Shopping Cart"
+}) %>
+
+<section class="container my-5">
+
+    <h2 class="text-center mb-5">
+        Shopping Cart
+    </h2>
+
+    <% if (cartItems.length === 0) { %>
+
+        <!-- Empty Cart -->
+
+        <div class="text-center py-5">
+
+            <h3>Your cart is empty</h3>
+
+            <p class="text-muted">
+                Explore our latest collection.
+            </p>
+
+            <a href="/#products" class="btn btn-dark mt-3">
+                Continue Shopping
+            </a>
+
+        </div>
+
+    <% } else { %>
+
+        <div class="row g-4">
+
+            <!-- Cart Items -->
+
+            <div class="col-lg-8">
+
+                <div class="table-responsive">
+
+                    <table class="table align-middle">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Product</th>
+
+                                <th>Name</th>
+
+                                <th>Price</th>
+
+                                <th>Quantity</th>
+
+                                <th>Total</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <% cartItems.forEach(item => { %>
+
+                                <tr>
+
+                                    <td>
+
+                                        <a href="/products/<%= item.productId %>">
+
+                                            <img
+                                                src="<%= item.image %>"
+                                                alt="<%= item.name %>"
+                                                width="85"
+                                                class="img-fluid rounded"
+                                            >
+
+                                        </a>
+
+                                    </td>
+
+                                    <td>
+
+                                        <%= item.name %>
+
+                                    </td>
+
+                                    <td>
+
+                                        Rs. <%= item.price.toFixed(2) %>
+
+                                    </td>
+
+                                    <td>
+
+                                        <%= item.qty %>
+
+                                    </td>
+
+                                    <td>
+
+                                        Rs. <%= item.lineTotal.toFixed(2) %>
+
+                                    </td>
+
+                                </tr>
+
+                            <% }) %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <a href="/#products" class="back-link">
+
+                    ← Continue Shopping
+
+                </a>
+
+            </div>
+
+            <!-- Order Summary -->
+
+            <div class="col-lg-4">
+
+                <div class="border rounded p-4 bg-light">
+
+                    <h4 class="mb-4">
+                        Order Summary
+                    </h4>
+
+                    <div class="d-flex justify-content-between mb-3">
+
+                        <span>Subtotal</span>
+
+                        <span>
+                            Rs. <%= subtotal.toFixed(2) %>
+                        </span>
+
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-3">
+
+                        <span>Shipping</span>
+
+                        <% if (shipping === 0) { %>
+
+                            <span class="text-success fw-bold">
+                                Free
+                            </span>
+
+                        <% } else { %>
+
+                            <span>
+                                Rs. <%= shipping.toFixed(2) %>
+                            </span>
+
+                        <% } %>
+
+                    </div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between">
+
+                        <strong>Grand Total</strong>
+
+                        <strong>
+                            Rs. <%= grandTotal.toFixed(2) %>
+                        </strong>
+
+                    </div>
+
+                    <% if (remaining > 0) { %>
+
+                        <div class="alert alert-warning mt-4">
+
+                            Add Rs. <%= remaining.toFixed(2) %>
+                            more for free shipping
+
+                        </div>
+
+                    <% } else { %>
+
+                        <div class="alert alert-success mt-4">
+
+                            You qualify for free shipping!
+
+                        </div>
+
+                    <% } %>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    <% } %>
+
+</section>
+
+<%- include('partials/footer') %>
