@@ -25,7 +25,9 @@
     <% if (products.length === 0) { %>
 
         <div class="text-center my-5">
+
             <h4>No products available</h4>
+
         </div>
 
     <% } else { %>
@@ -51,19 +53,66 @@
                         <div class="card-body text-center">
 
                             <h5 class="card-title">
+
                                 <%= product.name %>
+
                             </h5>
 
                             <p class="card-text">
+
                                 Rs. <%= product.price.toFixed(2) %>
+
                             </p>
 
                             <a
                                 href="/products/<%= product._id %>"
-                                class="btn btn-dark"
+                                class="btn btn-outline-dark mb-2"
                             >
                                 View Details
                             </a>
+
+                            <% if (product.stock > 0) { %>
+
+                                <form
+                                    action="/cart/add/<%= product._id %>"
+                                    method="POST"
+                                >
+
+                                    <input
+                                        type="hidden"
+                                        name="qty"
+                                        value="1"
+                                    >
+
+                                    <input
+                                        type="hidden"
+                                        name="source"
+                                        value="home"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-dark"
+                                    >
+                                        Add to Cart
+                                    </button>
+
+                                </form>
+
+                            <% } else { %>
+
+                                <div>
+
+                                    <button
+                                        class="btn btn-secondary"
+                                        disabled
+                                    >
+                                        Out of stock
+                                    </button>
+
+                                </div>
+
+                            <% } %>
 
                         </div>
 
